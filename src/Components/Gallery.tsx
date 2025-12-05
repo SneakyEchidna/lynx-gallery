@@ -5,12 +5,10 @@ import type { NodesRef } from "@lynx-js/types";
 import LikeImageCard from "../Components/LikeImageCard.jsx";
 import type { Picture } from "../Pictures/furnitures/furnituresPictures.jsx";
 import { calculateEstimatedSize } from "../utils.jsx";
-import { NiceScrollbar, type NiceScrollbarRef } from "./NiceScrollbar.jsx";
 import { adjustScrollbarMTS, NiceScrollbarMTS } from "./NiceScrollbarMTS.jsx";
 
 export const Gallery = (props: { pictureData: Picture[] }) => {
   const { pictureData } = props;
-  const scrollbarRef = useRef<NiceScrollbarRef>(null);
   const scrollbarMTSRef = useMainThreadRef<MainThread.Element>(null);
   const galleryRef = useRef<NodesRef>(null);
 
@@ -20,13 +18,6 @@ export const Gallery = (props: { pictureData: Picture[] }) => {
       event.detail.scrollTop,
       event.detail.scrollHeight,
       scrollbarMTSRef,
-    );
-  };
-
-  const onScroll = (event: ScrollEvent) => {
-    scrollbarRef.current?.adjustScrollbar(
-      event.detail.scrollTop,
-      event.detail.scrollHeight,
     );
   };
 
@@ -44,7 +35,6 @@ export const Gallery = (props: { pictureData: Picture[] }) => {
 
   return (
     <view className="gallery-wrapper">
-      <NiceScrollbar ref={scrollbarRef} />
       <NiceScrollbarMTS main-thread:ref={scrollbarMTSRef} />
       <list
         ref={galleryRef}
@@ -53,7 +43,6 @@ export const Gallery = (props: { pictureData: Picture[] }) => {
         column-count={2}
         scroll-orientation="vertical"
         custom-list-name="list-container"
-        bindscroll={onScroll}
         main-thread:bindscroll={onScrollMTS}
         scroll-event-throttle={0}
       >
