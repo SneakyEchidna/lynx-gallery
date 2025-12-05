@@ -10,7 +10,8 @@
     "preview": "rspeedy preview"
   },
   "dependencies": {
-    "@lynx-js/react": "^0.114.5"
+    "@lynx-js/react": "^0.114.5",
+    "@rsbuild/plugin-sass": "^1.4.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
